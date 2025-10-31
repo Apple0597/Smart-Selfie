@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Selfie Web</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 20px; }
+        h1 { color: #333; }
+        .container { display: flex; gap: 20px; }
+        .video { border: 2px solid #333; }
+        .sidebar { padding: 15px; background: white; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+        .label { font-size: 18px; margin-bottom: 10px; }
+        .trend { font-size: 16px; color: #555; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Smart Selfie Web</h1>
+    <div class="container">
+        <div>
+            <!-- Webcam feed -->
+            <img class="video" src="/video_feed" width="640" height="480">
+        </div>
+        <div class="sidebar">
+            <h2>Smart Selfie Info</h2>
+            <p class="label">Emotion: <span id="emotion">--</span> (<span id="emotion_conf">--</span>%)</p>
+            <p class="label">Age: <span id="age">--</span> (<span id="age_conf">--</span>%)</p>
+            <p class="label">Gender: <span id="gender">--</span> (<span id="gender_conf">--</span>%)</p>
+            <hr>
+            <p class="trend">Most frequent Emotion: <span id="emotion_trend">--</span></p>
+            <p class="trend">Most frequent Age: <span id="age_trend">--</span></p>
+            <p class="trend">Most frequent Gender: <span id="gender_trend">--</span></p>
+        </div>
+    </div>
+
+    <script>
+        async function updateInfo() {
+            try {
+                const res = await fetch('/info');
+                const data = await res.json();
+                
+                document.getElementById("emotion").innerText = data.emotion;
+                document.getElementById("emotion_conf").innerText = data.emotion_conf;
+                document.getElementById("age").innerText = data.age;
+                document.getElementById("age_conf").innerText = data.age_conf;
+                document.getElementById("gender").innerText = data.gender;
+                document.getElementById("gender_conf").innerText = data.gender_conf;
+
+                document.getElementById("emotion_trend").innerText = data.emotion_trend;
+                document.getElementById("age_trend").innerText = data.age_trend;
+                document.getElementById("gender_trend").innerText = data.gender_trend;
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        setInterval(updateInfo, 500);
+    </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+@font-face {
+  font-family: "BitcountGrid";
+  src: url("./assets/fonts/BitcountGridDouble.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  font-family: "BitcountGrid", sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #111827;
+}
+
+/* Transparent glassmorphism cards */
+.card {
+  background: rgba(42, 42, 61, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  color: white;
+}
+
+/* Buttons */
+button {
+  background: white;
+  color: black;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  font-family: "BitcountGrid", sans-serif;
+}
+
+button:hover {
+  background: red;
+  color: white;
+}
+
+/* Bottom navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: rgba(42, 42, 61, 0.8);
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bottom-nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: color 0.3s ease;
+  font-family: "BitcountGrid", sans-serif;
+}
+
+.bottom-nav a.active {
+  color: red;
+}
